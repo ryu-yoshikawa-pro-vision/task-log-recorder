@@ -59,6 +59,10 @@ describe("utils", () => {
     expect(toTimeInputValue(new Date(2026, 2, 14, 10, 23, 45))).toBe("10:23");
   });
 
+  test("toTimeInputValue rejects a null source date", () => {
+    expect(toTimeInputValue(null)).toBe("");
+  });
+
   test("buildTimestampFieldsForTime updates only the local time and resets seconds", () => {
     const baseDate = new Date(2026, 2, 14, 10, 23, 45);
     const expectedDate = new Date(baseDate);
@@ -74,6 +78,7 @@ describe("utils", () => {
   });
 
   test("buildTimestampFieldsForTime returns null for invalid source or time", () => {
+    expect(buildTimestampFieldsForTime(null, "08:05")).toBeNull();
     expect(buildTimestampFieldsForTime("broken", "08:05")).toBeNull();
     expect(
       buildTimestampFieldsForTime(
@@ -91,7 +96,7 @@ describe("utils", () => {
             recorded_at_local: "2026/03/14 10:00:00",
             event_type: "START",
             task_name: "task\tname",
-            memo: "memo\nline",
+            memo: "memo\rline\r\nnext\nlast",
             page_title: "title",
             page_url: "https://example.com",
             profile_label: "仕事\t用",
@@ -102,7 +107,7 @@ describe("utils", () => {
     ).toBe(
       [
         "記録時刻\t種別\tタスク\tメモ\tページタイトル\tURL\tプロファイル名",
-        "2026/03/14 10:00:00\t開始\ttask name\tmemo line\ttitle\thttps://example.com\t仕事 用",
+        "2026/03/14 10:00:00\t開始\ttask name\tmemo line next last\ttitle\thttps://example.com\t仕事 用",
       ].join("\n"),
     );
   });
