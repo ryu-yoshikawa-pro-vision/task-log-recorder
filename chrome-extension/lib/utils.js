@@ -31,6 +31,9 @@ export function toLocalString(dateInput = new Date()) {
 }
 
 export function toTimeInputValue(dateInput) {
+  if (dateInput === null) {
+    return "";
+  }
   const date = dateInput instanceof Date ? dateInput : new Date(dateInput);
   if (Number.isNaN(date.getTime())) {
     return "";
@@ -63,6 +66,9 @@ export function formatDateLabel(dateValue) {
 }
 
 export function buildTimestampFieldsForTime(dateInput, timeValue) {
+  if (dateInput === null) {
+    return null;
+  }
   const baseDate = dateInput instanceof Date ? new Date(dateInput) : new Date(dateInput);
   if (Number.isNaN(baseDate.getTime())) {
     return null;
@@ -139,7 +145,7 @@ export function formatShort(log) {
 export function escapeTsv(value) {
   return String(value ?? "")
     .replace(/\t/g, " ")
-    .replace(/\r?\n/g, " ");
+    .replace(/\r\n|[\r\n]/g, " ");
 }
 
 export function logsToTsv(logs, includeHeader = true) {
